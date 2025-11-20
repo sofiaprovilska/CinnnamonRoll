@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div id="clock">00:00:00</div>
+        <button id="kawa">
+            <img src="kawa.jpg" alt="">
+        </button>
+        <div id="box" onclick="tapFunction()">
+            <h1>I think today<br>you need some...</h1>
+            <img id="galleryImage" src="" alt="" width="200">
+            <button id="tap"><p id="text">tap here to know what you need right now</p></button>
+        </div>
+        <button id="bow">
+            <img src="bow.jpg" alt="">
+        </button>
+        <div id="date"></div>
+
+    </div>
+    <script>
+        function updateClock(){
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+            //
+            
+        }
+        function date(){
+            const now = new Date();
+            const day = now.getDate();
+            const monthNames = [
+                "JAN.", "FEB.", "MAR.", "APR.",
+                "MAY", "JUN.", "JUL.", "AUG.",
+                "SEP.", "October", "NOV.", "DEC."
+            ];
+            const month = monthNames[now.getMonth()];
+            document.getElementById('date').textContent = `${day} ${month}`;
+        }
+        updateClock();
+        date();
+        setInterval(updateClock, 1000);
+        setInterval(date, 1000);
+
+        function tapFunction(){
+            let text = document.querySelector("p");
+            let btn = document.getElementById("tap");
+
+            text.innerHTML = 'Loading<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>';
+
+            setTimeout(() => {
+                text.textContent = "<3";
+            }, 5000);
+
+            
+        }
+
+        const images = ["image1.jpg", "image2.jpg", "image3.jpg", "image4.jpg", "image5.jpg", "image6.jpg", "image7.jpg", "image8.jpg", "image9.jpg", "image10.jpg"]; // kolekcja zdjęć
+const galleryImage = document.getElementById("galleryImage");
+const button = document.getElementById("box");
+
+button.addEventListener("click", () => {
+    let index = 0;
+
+    // start animacji zdjęć
+    const interval = setInterval(() => {
+        galleryImage.src = images[index];
+        index = (index + 1) % images.length; // przechodzimy po kolei
+    }, 100); // zmiana co 0.5 sekundy
+
+    // zatrzymanie po 5 sekundach i wybranie jednego zdjęcia
+    setTimeout(() => {
+        clearInterval(interval);
+        galleryImage.src = images[6]; // np. wybieramy 3 zdjęcie
+    }, 5000);
+});
+    </script>
+</body>
+</html>
